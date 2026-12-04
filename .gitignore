@@ -1,0 +1,14 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+
+# Secrets
+.env
+
+# Raw docs snapshot; can be re-fetched from the SHA in data/SNAPSHOT.md
+data/raw/
+
+# macOS
+.DS_Store

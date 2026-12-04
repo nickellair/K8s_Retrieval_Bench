@@ -1,0 +1,24 @@
+[project]
+name = "evalcorpus"
+version = "0.1.0"
+description = "Kubernetes docs eval corpus and ground truth for hybrid retrieval"
+readme = "README.md"
+authors = [
+    { name = "Nikhil Yadav", email = "nikhil.ya@protonmail.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "bm25s>=0.3.17",
+    "datasets>=5.2.0",
+    "huggingface-hub>=2.5.0",
+    "sentence-transformers>=6.3.0",
+]
+
+[build-system]
+requires = ["uv_build>=0.13.12,<0.14.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+]
