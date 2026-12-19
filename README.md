@@ -1,4 +1,4 @@
-<h1 align="center">Hybrid_Search_RAG</h1>
+<h1 align="center">K8s-Retrieval-Bench</h1>
 
 <p align="center">
   <b>Measuring which retrieval method actually works, and where.</b><br>
