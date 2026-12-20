@@ -1,0 +1,8 @@
+# CPU-only torch: the free Space has no GPU, and the default CUDA build is several GB.
+--extra-index-url https://download.pytorch.org/whl/cpu
+
+# Gradio is installed by the Space from sdk_version in README.md; don't list it here.
+#
+# The deploy workflow appends a line that installs evalcorpus from GitHub, pinned to the
+# commit being deployed. Its dependencies come from pyproject.toml, so add new runtime
+# dependencies there, not here.
