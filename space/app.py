@@ -4,14 +4,37 @@ Keep this file a thin UI: retrieval and scoring logic belongs in the evalcorpus
 package, so the Space runs the same code the evaluation measures.
 """
 
-from functools import cache
-
 import gradio as gr
+import torch
 from sentence_transformers import SentenceTransformer
 
 import evalcorpus
 
+try:
+    # Preinstalled on ZeroGPU Spaces. Off a Space the decorator does nothing.
+    import spaces
+
+    gpu = spaces.GPU
+except ImportError:
+
+    def gpu(fn):
+        return fn
+
+
 MODEL_ID = "BAAI/bge-small-en-v1.5"
+
+
+def pick_device() -> str:
+    if torch.cuda.is_available():  # ZeroGPU Space
+        return "cuda"
+    if torch.backends.mps.is_available():  # Apple silicon
+        return "mps"
+    return "cpu"
+
+
+# Load once at startup, outside any @gpu function. ZeroGPU runs each @gpu call
+# in a separate worker, so a model loaded inside one would reload on every call.
+model = SentenceTransformer(MODEL_ID, device=pick_device())
 
 STATUS = """
 # K8s Retrieval Bench
@@ -29,18 +52,16 @@ The side-by-side retrieval comparison appears here once stage 2 is done.
 """
 
 
-@cache
-def model() -> SentenceTransformer:
-    return SentenceTransformer(MODEL_ID, device="cpu")
-
-
+@gpu
 def embed(text: str) -> str:
     """Checks the deployment end to end: package import, torch and the embedding model."""
     if not text.strip():
         return "Type a question first."
-    vector = model().encode(text, normalize_embeddings=True)
+    vector = model.encode(text, normalize_embeddings=True)
     head = ", ".join(f"{x:.3f}" for x in vector[:5])
-    return f"`{MODEL_ID}` → {vector.shape[0]}-dim vector: [{head}, …]"
+    return (
+        f"`{MODEL_ID}` on `{model.device}` → {vector.shape[0]}-dim vector: [{head}, …]"
+    )
 
 
 with gr.Blocks(title="K8s Retrieval Bench") as demo:
