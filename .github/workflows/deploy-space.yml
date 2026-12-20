@@ -1,0 +1,43 @@
+name: Deploy Space
+
+# Pushes space/ to the Hugging Face Space. GitHub is the source of truth:
+# the upload deletes Space files that aren't in space/, so edits made on HF are lost.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "space/**"
+      - "src/**"
+      - "pyproject.toml"
+      - ".github/workflows/deploy-space.yml"
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-space
+  cancel-in-progress: true
+
+env:
+  SPACE_ID: nickellair/k8s-retrieval-bench
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # The Space installs evalcorpus at exactly this commit, so the demo always runs
+      # the code it was deployed with.
+      - name: Pin evalcorpus to this commit
+        run: |
+          echo "evalcorpus @ git+https://github.com/${GITHUB_REPOSITORY}@${GITHUB_SHA}" >> space/requirements.txt
+          cat space/requirements.txt
+
+      - name: Upload to the Space
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: |
+          pipx run --spec "huggingface_hub>=1.0" hf upload "$SPACE_ID" space . \
+            --repo-type space \
+            --delete "*" \
+            --commit-message "Deploy ${GITHUB_SHA::7} from GitHub"
