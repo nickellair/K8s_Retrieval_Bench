@@ -1,4 +1,4 @@
-<h1 align="center">K8s-Retrieval-Bench</h1>
+<h1 align="center">K8s_Retrieval_Bench</h1>
 
 <p align="center">
   <b>Measuring which retrieval method actually works, and where.</b><br>
@@ -42,11 +42,11 @@ project starts with the eval set, not the pipeline:
 
 ## Roadmap
 
-| Stage | What | Status |
-| ----- | ---- | ------ |
-| 1 | Eval corpus and ground-truth question set | **In progress**: project setup done |
-| 2 | Retrieval pipeline: BM25, dense, hybrid fusion, reranker | Not started |
-| 3 | Eval harness: metrics, significance tests, reports | Not started |
+| Stage | What                                                     | Status                              |
+| ----- | -------------------------------------------------------- | ----------------------------------- |
+| 1     | Eval corpus and ground-truth question set                | **In progress**: project setup done |
+| 2     | Retrieval pipeline: BM25, dense, hybrid fusion, reranker | Not started                         |
+| 3     | Eval harness: metrics, significance tests, reports       | Not started                         |
 
 ## Getting started
 
@@ -60,10 +60,10 @@ uv run pytest          # smoke test: the embedding model loads and encodes
 
 ## Repository layout
 
-| Path | What it is |
-| ---- | ---------- |
+| Path                                 | What it is                          |
+| ------------------------------------ | ----------------------------------- |
 | [`src/evalcorpus/`](src/evalcorpus/) | The corpus and ground-truth package |
-| [`tests/`](tests/) | Tests, run with `uv run pytest` |
+| [`tests/`](tests/)                   | Tests, run with `uv run pytest`     |
 
 ## Licence
 
